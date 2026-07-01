@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Property Advisory</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>AI Property Advisory</h1>
+      <p>Professional 3-module workflow for Indian property checks.</p>
+    </header>
+
+    <section class="card home-options">
+      <h2>Choose Module</h2>
+      <div class="option-grid">
+        <button type="button" class="option-btn" data-target="module1Pane">
+          <span class="option-title">Module 1</span>
+          <span class="option-sub">Legal Validity (AI Document Check)</span>
+        </button>
+        <button type="button" class="option-btn" data-target="module2Pane">
+          <span class="option-title">Module 2</span>
+          <span class="option-sub">Financial Feasibility</span>
+        </button>
+        <button type="button" class="option-btn" data-target="finalPane">
+          <span class="option-title">Module 3</span>
+          <span class="option-sub">Combined Recommendation</span>
+        </button>
+      </div>
+    </section>
+
+    <nav class="module-nav" aria-label="Modules">
+      <button type="button" class="nav-btn active" data-target="module1Pane">Module 1</button>
+      <button type="button" class="nav-btn" data-target="module2Pane">Module 2</button>
+      <button type="button" class="nav-btn" data-target="finalPane">Module 3</button>
+    </nav>
+
+    <section id="module1Pane" class="card module-pane active-pane">
+      <h2>Module 1: Legal Validity (AI)</h2>
+      <p class="hint">
+        Upload Indian property documents (sale deed/EC/ID proof). AI evaluates OCR content,
+        government stamp/emblem markers, RERA signals, and legal risk indicators.
+      </p>
+      <form id="module1Form">
+        <div class="grid">
+          <label>
+            Upload Documents
+            <input type="file" id="documentFiles" multiple accept=".png,.jpg,.jpeg,.webp,.pdf" required>
+          </label>
+        </div>
+        <button type="submit">Run AI Document Check</button>
+      </form>
+      <div id="legalResult" class="result-block">No result yet.</div>
+    </section>
+
+    <section id="module2Pane" class="card module-pane">
+      <h2>Module 2: Financial Feasibility</h2>
+      <p class="hint">This module unlocks only when Module 1 result is Safe.</p>
+      <form id="module2Form">
+        <div class="grid">
+          <label>
+            Annual Income (INR)
+            <input type="number" id="annualIncome" value="480000" min="0" required>
+          </label>
+          <label>
+            Loan Required (INR)
+            <input type="number" id="loanRequired" value="1100000" min="0" required>
+          </label>
+          <label>
+            CIBIL Score
+            <input type="number" id="cibilScore" value="740" min="300" max="900" required>
+          </label>
+          <label>
+            Tenure (years)
+            <input type="number" id="tenureYears" value="5" min="1" max="30" required>
+          </label>
+        </div>
+        <button type="submit" id="module2Submit" disabled>Run Financial Module</button>
+      </form>
+      <div id="loanResult" class="result-block">Waiting for Module 1 Safe result.</div>
+    </section>
+
+    <section id="finalPane" class="card module-pane">
+      <h2>Module 3: Final Combined Decision</h2>
+      <div id="finalResult" class="result-block">
+        Complete Module 1 and Module 2 to get final recommendation:
+        whether to proceed with this property or not.
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
